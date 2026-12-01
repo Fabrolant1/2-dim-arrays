@@ -4,13 +4,23 @@ import java.util.Scanner;
 
 // [Console]::InputEncoding = [System.Text.UTF8Encoding]::new()
 // [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
-// $env:JAVA_TOOL_OPTIONS = "-Dfile.encoding=UTF-8"''
+// $env:JAVA_TOOL_OPTIONS = "-Dfile.encoding=UTF-8"
 
 public class Schach {
     
+// public static char[][] Spielfeld = {
+//             {'R','K','B','D','M','B','K','R'},
+//             {'P','P','P','P','P','P','P','P'},
+//             {'q','q','q','q','q','q','q','q'},
+//             {'q','q','q','q','q','q','q','q'},
+//             {'q','q','q','q','q','q','q','q'},
+//             {'q','q','q','q','q','q','q','q'},
+//             {'p','p','p','p','p','p','p','p'},
+//             {'r','k','b','d','m','b','k','r'},
+//         };
 public static char[][] Spielfeld = {
             {'R','K','B','D','M','B','K','R'},
-            {'P','P','P','P','P','P','P','P'},
+            {'q','P','P','P','P','P','P','P'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},
@@ -34,7 +44,8 @@ public static char[][] Spielfeld = {
     static final String PURPLE = "\u001B[35m";
     static final String RESET = "\u001B[0m";
     static final String BG_GREEN = "\u001B[42m";
-
+    static final String BG_RED   = "\u001B[41m";
+    static Stack<int[]> Zügespeicher =new Stack<>();
 
     public static void Schach(String[] args){
         System.setOut(new PrintStream(
@@ -95,73 +106,107 @@ public static char[][] Spielfeld = {
         char y = Spielfeld[spielery][spielerx];
         switch(y){
             case 'R':
-                Rook(spielery, spielerx);
+                Rook(spielery, spielerx, -1);
                 break;
             case 'K':
-                Knight(spielery, spielerx);
+                Knight(spielery, spielerx, -1);
                 break;
             case 'B':
-                Bishop(spielery, spielerx);
+                Bishop(spielery, spielerx, -1);
                 break;
             case 'D':
-                Dame(spielery, spielerx);
+                Dame(spielery, spielerx, -1);
                 break;
             case 'M':
-                King(spielery, spielerx);
+                King(spielery, spielerx, -1);
                 break;
             case 'P':
-                Pawn(spielery, spielerx);
+                Pawn(spielery, spielerx, -1);
                 break;
             case 'r':
-                Rook(spielery, spielerx);
+                Rook(spielery, spielerx, 1);
                 break;
             case 'k':
-                Knight(spielery, spielerx);
+                Knight(spielery, spielerx, 1);
                 break;
             case 'b':
-                Bishop(spielery, spielerx);
+                Bishop(spielery, spielerx, 1);
                 break;
             case 'd':
-                Dame(spielery, spielerx);
+                Dame(spielery, spielerx, 1);
                 break;
             case 'm':
-                King(spielery, spielerx);
+                King(spielery, spielerx, 1);
                 break;
             case 'p':
-                Pawn(spielery, spielerx);
+                Pawn(spielery, spielerx, 1);
                 break;
         }
     }
-    public static void Rook(int a, int b){
+
+    public static void Color(int[]k, int Farbe) {
+        
+    }
+    public static void Rook(int a, int b, int Farbe){
+        int horizontalminus = 0;
+        int vertikalminus = 0;
+        int horizontalplus = 0;
+        int vertikalplus = 0;
+        while(a+horizontalplus<8){
+            horizontalplus++;
+        }
+        while(b+vertikalplus<8){
+            vertikalplus++;
+        }
+        while(a-horizontalminus>0){
+            horizontalminus++;
+        }
+        while(b-vertikalminus>0){
+            vertikalminus++;
+        }
         System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
         for (int i = 0; i<8; i++){
-            System.out.print("│");
+            System.out.print("│ ");
             for(int j = 0; j<8; j++){
                 if(i==a&&j==b){
                     System.out.print(PURPLE);
                 }
+                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
+                }
                 char x = Spielfeld[i][j];
                 switch (x) {
-                    case 'R' -> System.out.print(" ♜  ");
-                    case 'K' -> System.out.print(" ♞  ");
-                    case 'B' -> System.out.print(" ♝  ");
-                    case 'D' -> System.out.print(" ♛  ");
-                    case 'M' -> System.out.print(" ♚  ");
-                    case 'P' -> System.out.print(" ♟  ");
-                    case 'r' -> System.out.print(" ♖  ");
-                    case 'k' -> System.out.print(" ♘  ");
-                    case 'b' -> System.out.print(" ♗  ");
-                    case 'd' -> System.out.print(" ♕  ");
-                    case 'm' -> System.out.print(" ♔  ");
-                    case 'p' -> System.out.print(" ♙  ");
-                    default -> System.out.print("    ");
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
                 }
                 System.out.print(RESET);
                 if(j!=7){
-                    System.out.print("│");
+                    System.out.print(" │ ");
                 }
             }
-            System.out.print("│");
+            System.out.print(" │");
             System.out.println("");
             if(i!=7){
                     System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
@@ -169,39 +214,50 @@ public static char[][] Spielfeld = {
         }
         System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-    public static void Knight(int a, int b){
+    public static void Knight(int a, int b, int Farbe){
         System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
         for (int i = 0; i<8; i++){
-            System.out.print("│");
+            System.out.print("│ ");
             for(int j = 0; j<8; j++){
                 if(i==a&&j==b){
                     System.out.print(PURPLE);
                 }
-                if((i==a+2||i==a-2) && (j==b-1||j==b+1)){
-                    System.out.print(BG_GREEN);
+                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+                        
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
                 }
                 char x = Spielfeld[i][j];
                 switch (x) {
-                    case 'R' -> System.out.print(" ♜  ");
-                    case 'K' -> System.out.print(" ♞  ");
-                    case 'B' -> System.out.print(" ♝  ");
-                    case 'D' -> System.out.print(" ♛  ");
-                    case 'M' -> System.out.print(" ♚  ");
-                    case 'P' -> System.out.print(" ♟  ");
-                    case 'r' -> System.out.print(" ♖  ");
-                    case 'k' -> System.out.print(" ♘  ");
-                    case 'b' -> System.out.print(" ♗  ");
-                    case 'd' -> System.out.print(" ♕  ");
-                    case 'm' -> System.out.print(" ♔  ");
-                    case 'p' -> System.out.print(" ♙  ");
-                    default -> System.out.print("    ");
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
                 }
                 System.out.print(RESET);
                 if(j!=7){
-                    System.out.print("│");
+                    System.out.print(" │ ");
                 }
             }
-            System.out.print("│");
+            System.out.print(" │");
             System.out.println("");
             if(i!=7){
                     System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
@@ -209,17 +265,259 @@ public static char[][] Spielfeld = {
         }
         System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-    public static void Bishop(int i, int j){
-        
+    public static void Bishop(int a, int b, int Farbe){
+        int diagonallminus = 0;
+        int diagonalrminus = 0;
+        int diagonallplus = 0;
+        int diagonalrplus = 0;
+        while(a+diagonalrplus<8 && b+diagonalrplus<8){
+            diagonalrplus++;
+        }
+        while(a-diagonalrminus<0 && b-diagonalrminus<0){
+            diagonalrminus++;
+        }
+        while(a-diagonallplus>0 && b+diagonallplus<8){
+            diagonallplus++;
+        }
+        while(b-diagonallminus>0 && a+diagonallminus<8){
+            diagonallminus++;
+        }
+
+
+        System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
+        for (int i = 0; i<8; i++){
+            System.out.print("│ ");
+            for(int j = 0; j<8; j++){
+                if(i==a&&j==b){
+                    System.out.print(PURPLE);
+                }
+                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
+                }
+                char x = Spielfeld[i][j];
+                switch (x) {
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
+                }
+                System.out.print(RESET);
+                if(j!=7){
+                    System.out.print(" │ ");
+                }
+            }
+            System.out.print(" │");
+            System.out.println("");
+            if(i!=7){
+                    System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
+                }
+        }
+        System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-    public static void Dame(int i, int j){
-        
+    public static void Dame(int a, int b, int Farbe){
+        int diagonallminus = 0;
+        int diagonalrminus = 0;
+        int diagonallplus = 0;
+        int diagonalrplus = 0;
+        while(a+diagonalrplus<8 && b+diagonalrplus<8){
+            diagonalrplus++;
+        }
+        while(a-diagonalrminus<0 && b-diagonalrminus<0){
+            diagonalrminus++;
+        }
+        while(a-diagonallplus>0 && b+diagonallplus<8){
+            diagonallplus++;
+        }
+        while(b-diagonallminus>0 && a+diagonallminus<8){
+            diagonallminus++;
+        }
+        int horizontalminus = 0;
+        int vertikalminus = 0;
+        int horizontalplus = 0;
+        int vertikalplus = 0;
+        while(a+horizontalplus<8){
+            horizontalplus++;
+        }
+        while(b+vertikalplus<8){
+            vertikalplus++;
+        }
+        while(a-horizontalminus>0){
+            horizontalminus++;
+        }
+        while(b-vertikalminus>0){
+            vertikalminus++;
+        }
+        System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
+        for (int i = 0; i<8; i++){
+            System.out.print("│ ");
+            for(int j = 0; j<8; j++){
+                if(i==a&&j==b){
+                    System.out.print(PURPLE);
+                }
+                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
+                }
+                char x = Spielfeld[i][j];
+                switch (x) {
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
+                }
+                System.out.print(RESET);
+                if(j!=7){
+                    System.out.print(" │ ");
+                }
+            }
+            System.out.print(" │");
+            System.out.println("");
+            if(i!=7){
+                    System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
+                }
+        }
+        System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-    public static void King(int i, int j){
-        
+    public static void King(int a, int b, int Farbe){
+        System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
+        for (int i = 0; i<8; i++){
+            System.out.print("│ ");
+            for(int j = 0; j<8; j++){
+                if(i==a&&j==b){
+                    System.out.print(PURPLE);
+                }
+                if((i==a+1)){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
+                }
+                char x = Spielfeld[i][j];
+                switch (x) {
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
+                }
+                System.out.print(RESET);
+                if(j!=7){
+                    System.out.print(" │ ");
+                }
+            }
+            System.out.print(" │");
+            System.out.println("");
+            if(i!=7){
+                    System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
+                }
+        }
+        System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-    public static void Pawn(int i, int j){
-        
+    public static void Pawn(int a, int b, int Farbe){
+        System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
+        for (int i = 0; i<8; i++){
+            System.out.print("│ ");
+            for(int j = 0; j<8; j++){
+                if(i==a&&j==b){
+                    System.out.print(PURPLE);
+                }
+                if((i==a+Farbe)){
+                    int[] k = new int[2];
+                    k[0] = i;
+                    k[1] = j; 
+                    if(istSchwarz(i, j)){
+
+                    }else if(istWeiß(i, j)){
+                        System.out.print(BG_RED);
+                        Zügespeicher.push(k);
+                    }else{
+                        System.out.print(BG_GREEN);
+                        Zügespeicher.push(k);
+                    }
+                }
+                char x = Spielfeld[i][j];
+                switch (x) {
+                    case 'R' -> System.out.print("♜ ");
+                    case 'K' -> System.out.print("♞ ");
+                    case 'B' -> System.out.print("♝ ");
+                    case 'D' -> System.out.print("♛ ");
+                    case 'M' -> System.out.print("♚ ");
+                    case 'P' -> System.out.print("♟ ");
+                    case 'r' -> System.out.print("♖ ");
+                    case 'k' -> System.out.print("♘ ");
+                    case 'b' -> System.out.print("♗ ");
+                    case 'd' -> System.out.print("♕ ");
+                    case 'm' -> System.out.print("♔ ");
+                    case 'p' -> System.out.print("♙ ");
+                    default -> System.out.print("  ");
+                }
+                System.out.print(RESET);
+                if(j!=7){
+                    System.out.print(" │ ");
+                }
+            }
+            System.out.print(" │");
+            System.out.println("");
+            if(i!=7){
+                    System.out.println("├────┼────┼────┼────┼────┼────┼────┼────┤");
+                }
+        }
+        System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
 
     public static int BuchstabenzuZahlen(char x){
