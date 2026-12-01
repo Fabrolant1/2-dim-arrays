@@ -20,7 +20,7 @@ public class Schach {
 //         };
 public static char[][] Spielfeld = {
             {'R','K','B','D','M','B','K','R'},
-            {'q','P','P','P','P','P','P','P'},
+            {'q','q','P','q','P','P','P','P'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},
@@ -81,89 +81,74 @@ public static char[][] Spielfeld = {
     public static void reset(){
         Spielfeld=Reset;
     }
-
     public static void Figurenauswahl(int Spieler){
         boolean x = false;
-        char spieleryb = 'p';
+        char spielerxb = 'p';
+        int spielery = 10;
         int spielerx = 10;
-        int spielery = 0;
         while(x == false){
-            while (spieleryb > 104 || spieleryb < 97 || spielerx > 8){
+            while (spielerx > 8 || spielery > 8){
                 Scanner input = new Scanner(System.in);
                 System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Buchstaben)");
-                spieleryb = input.next().charAt(0);
+                spielerxb = input.next().charAt(0);
+                spielerx = BuchstabenzuZahlen(spielerxb);
                 System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Zahlen)");
-                spielerx = input.nextInt();
-                spielerx--;
+                spielery = input.nextInt();
             }
-            spielery = BuchstabenzuZahlen(spieleryb);
-            if(Spieler == 1 && istSchwarz(spielery, spielerx)){
+            ZahlzuneueZahl(spielery);
+            if(Spieler == 1 && istSchwarz(spielerx, spielery)){
                 x = true;
-            }else if (Spieler == 0 && istWeiß(spielery, spielerx)){
+            }else if (Spieler == 0 && istWeiß(spielerx, spielery)){
                 x = true;
             }
         }
+        System.out.println(spielery + " " + spielerx);
         char y = Spielfeld[spielery][spielerx];
         switch(y){
-            case 'R':
-                Rook(spielery, spielerx, -1);
-                break;
-            case 'K':
-                Knight(spielery, spielerx, -1);
-                break;
-            case 'B':
-                Bishop(spielery, spielerx, -1);
-                break;
-            case 'D':
-                Dame(spielery, spielerx, -1);
-                break;
-            case 'M':
-                King(spielery, spielerx, -1);
-                break;
-            case 'P':
-                Pawn(spielery, spielerx, -1);
-                break;
-            case 'r':
-                Rook(spielery, spielerx, 1);
-                break;
-            case 'k':
-                Knight(spielery, spielerx, 1);
-                break;
-            case 'b':
-                Bishop(spielery, spielerx, 1);
-                break;
-            case 'd':
-                Dame(spielery, spielerx, 1);
-                break;
-            case 'm':
-                King(spielery, spielerx, 1);
-                break;
-            case 'p':
-                Pawn(spielery, spielerx, 1);
-                break;
+            case 'R' -> Rook(spielerx, spielery, -1);
+            case 'K' -> Knight(spielerx, spielery, -1);
+            case 'B' -> Bishop(spielerx, spielery, -1);
+            case 'D' -> Dame(spielerx, spielery, -1);
+            case 'M' -> King(spielerx, spielery, -1);
+            case 'P' -> Pawn(spielerx, spielery, -1);
+            case 'r' -> Rook(spielerx, spielery, 1);
+            case 'k' -> Knight(spielerx, spielery, 1);
+            case 'b' -> Bishop(spielerx, spielery, 1);
+            case 'd' -> Dame(spielerx, spielery, 1);
+            case 'm' -> King(spielerx, spielery, 1);
+            case 'p' -> Pawn(spielerx, spielery, 1);
         }
     }
-
-    public static void Color(int[]k, int Farbe) {
-        
+    public static void Figurenbewegung(int Spieler){
+        char spielery = 'p';
+        int spielerx = 10;
+        while (spielery > 104 || spielery < 97 || spielerx > 8){
+            try (Scanner input = new Scanner(System.in)) {
+                System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Buchstaben)");
+                spielery = input.next().charAt(0);
+                System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Zahlen)");
+                spielerx = input.nextInt();
+            }
+        }
     }
     public static void Rook(int a, int b, int Farbe){
-        int horizontalminus = 0;
-        int vertikalminus = 0;
-        int horizontalplus = 0;
-        int vertikalplus = 0;
-        while(a+horizontalplus<8){
+        int horizontalminus = -1;
+        int vertikalminus = -1;
+        int horizontalplus = 1;
+        int vertikalplus = 1;
+        while(a+horizontalplus<8&&!istFigur(a+horizontalplus, b)){
             horizontalplus++;
         }
-        while(b+vertikalplus<8){
+        while(b+vertikalplus<8&&!istFigur(a, b+vertikalplus)){
             vertikalplus++;
         }
-        while(a-horizontalminus>0){
+        while(a-horizontalminus>0&&!istFigur(a-horizontalminus, b)){
             horizontalminus++;
         }
-        while(b-vertikalminus>0){
+        while(b-vertikalminus>0&&!istFigur(a, b-vertikalminus)){
             vertikalminus++;
         }
+        
         System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
         for (int i = 0; i<8; i++){
             System.out.print("│ ");
@@ -171,18 +156,30 @@ public static char[][] Spielfeld = {
                 if(i==a&&j==b){
                     System.out.print(PURPLE);
                 }
-                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                if(((i<horizontalplus+1&&i>horizontalminus-1) && (j==b))||((i==a) && (j>vertikalminus-1&&j<vertikalplus+1))){
                     int[] k = new int[2];
                     k[0] = i;
                     k[1] = j; 
-                    if(istSchwarz(i, j)){
-
-                    }else if(istWeiß(i, j)){
-                        System.out.print(BG_RED);
-                        Zügespeicher.push(k);
+                    if(Farbe == -1){
+                        if(istSchwarz(i, j)){
+                            
+                        }else if(istWeiß(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }else{
-                        System.out.print(BG_GREEN);
-                        Zügespeicher.push(k);
+                        if(istWeiß(i, j)){
+                            
+                        }else if(istSchwarz(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }
                 }
                 char x = Spielfeld[i][j];
@@ -226,14 +223,26 @@ public static char[][] Spielfeld = {
                     int[] k = new int[2];
                     k[0] = i;
                     k[1] = j; 
-                    if(istSchwarz(i, j)){
-                        
-                    }else if(istWeiß(i, j)){
-                        System.out.print(BG_RED);
-                        Zügespeicher.push(k);
+                    if(Farbe == -1){
+                        if(istSchwarz(i, j)){
+                            
+                        }else if(istWeiß(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }else{
-                        System.out.print(BG_GREEN);
-                        Zügespeicher.push(k);
+                        if(istWeiß(i, j)){
+                            
+                        }else if(istSchwarz(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }
                 }
                 char x = Spielfeld[i][j];
@@ -266,20 +275,20 @@ public static char[][] Spielfeld = {
         System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
     public static void Bishop(int a, int b, int Farbe){
-        int diagonallminus = 0;
-        int diagonalrminus = 0;
-        int diagonallplus = 0;
-        int diagonalrplus = 0;
-        while(a+diagonalrplus<8 && b+diagonalrplus<8){
+        int diagonallminus = -1;
+        int diagonalrminus = -1;
+        int diagonallplus = 1;
+        int diagonalrplus = 1;
+        while(a+diagonalrplus<8 && b+diagonalrplus<8&&!istFigur(a+diagonalrplus, b+diagonalrplus)){
             diagonalrplus++;
         }
-        while(a-diagonalrminus<0 && b-diagonalrminus<0){
+        while(a-diagonalrminus>0 && b-diagonalrminus>0&&!istFigur(a-diagonalrminus, b-diagonalrminus)){
             diagonalrminus++;
         }
-        while(a-diagonallplus>0 && b+diagonallplus<8){
+        while(a-diagonallplus>0 && b+diagonallplus<8&&!istFigur(a-diagonallplus, b+diagonallplus)){
             diagonallplus++;
         }
-        while(b-diagonallminus>0 && a+diagonallminus<8){
+        while(b-diagonallminus>0 && a+diagonallminus<8&&!istFigur(a+diagonallminus, b-diagonallminus)){
             diagonallminus++;
         }
 
@@ -291,18 +300,30 @@ public static char[][] Spielfeld = {
                 if(i==a&&j==b){
                     System.out.print(PURPLE);
                 }
-                if(((i==a+2||i==a-2) && (j==b-1||j==b+1))||((i==a-1||i==a+1) && (j==b-2||j==b+2))){
+                if((i<diagonalrplus&&i>diagonalrminus) && (j<diagonallplus&&j>diagonallminus)){
                     int[] k = new int[2];
                     k[0] = i;
                     k[1] = j; 
-                    if(istSchwarz(i, j)){
-
-                    }else if(istWeiß(i, j)){
-                        System.out.print(BG_RED);
-                        Zügespeicher.push(k);
+                    if(Farbe == -1){
+                        if(istSchwarz(i, j)){
+                            
+                        }else if(istWeiß(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }else{
-                        System.out.print(BG_GREEN);
-                        Zügespeicher.push(k);
+                        if(istWeiß(i, j)){
+                            
+                        }else if(istSchwarz(i, j)){
+                            System.out.print(BG_RED);
+                            Zügespeicher.push(k);
+                        }else{
+                            System.out.print(BG_GREEN);
+                            Zügespeicher.push(k);
+                        }
                     }
                 }
                 char x = Spielfeld[i][j];
@@ -425,7 +446,7 @@ public static char[][] Spielfeld = {
                 if(i==a&&j==b){
                     System.out.print(PURPLE);
                 }
-                if((i==a+1)){
+                if((i<a+1&&i>a-1)&&(j<b+1&&j>b-1)){
                     int[] k = new int[2];
                     k[0] = i;
                     k[1] = j; 
@@ -519,84 +540,69 @@ public static char[][] Spielfeld = {
         }
         System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");
     }
-
     public static int BuchstabenzuZahlen(char x){
-        switch(x){
-            case 'a':
-                return 0;
-            case 'b':
-                return 1;
-            case 'c':
-                return 2;
-            case 'd':
-                return 3;
-            case 'e':
-                return 4;
-            case 'f':
-                return 5;
-            case 'g':
-                return 6;
-            case 'h':
-                return 7;
-            default:
-                return 0;
-        }
+        return switch (x) {
+            case 'a' -> 0;
+            case 'b' -> 1;
+            case 'c' -> 2;
+            case 'd' -> 3;
+            case 'e' -> 4;
+            case 'f' -> 5;
+            case 'g' -> 6;
+            case 'h' -> 7;
+            default -> 0;
+        };
     }
-    
-    public static void Figurenbewegung(int Spieler){
-        char spielery = 'p';
-        int spielerx = 10;
-        while (spielery > 104 || spielery < 97 || spielerx > 8){
-            Scanner input = new Scanner(System.in);
-            System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Buchstaben)");
-            spielery = input.next().charAt(0);
-            System.out.println("Welche Stelle willst du Spieler "+Spieler+"?(Zahlen)");
-            spielerx = input.nextInt();
-        }
+    public static int ZahlzuneueZahl(int y){
+        return switch (y) {
+            case '8' -> 0;
+            case '7' -> 1;
+            case '6' -> 2;
+            case '5' -> 3;
+            case '4' -> 4;
+            case '3' -> 5;
+            case '2' -> 6;
+            case '1' -> 7;
+            default -> 100;
+        };
     }
-
-    
-
+    public static boolean istFigur(int i, int j){
+        char x = Spielfeld[i][j];
+        return x != 'q';
+    }
+    public static boolean istFarbe(int i, int j, int Farbe){
+        boolean k;
+        if (Farbe == -1){
+            k=istWeiß(i, j);
+        }else{
+            k=istSchwarz(i, j);
+        }
+        return k;
+    }
     public static boolean istSchwarz(int i, int j){
         char x = Spielfeld[i][j];
-        switch(x){
-            case 'R':
-                return true;
-            case 'K':
-                return true;
-            case 'B':
-                return true;
-            case 'D':
-                return true;
-            case 'M':
-                return true;
-            case 'P':
-                return true;
-            default:
-                return false;
-        }
+        return switch (x) {
+            case 'R' -> true;
+            case 'K' -> true;
+            case 'B' -> true;
+            case 'D' -> true;
+            case 'M' -> true;
+            case 'P' -> true;
+            default -> false;
+        };
     }
-
     public static boolean istWeiß(int i, int j){
         char x = Spielfeld[i][j];
-        switch(x){
-            case 'r':
-                return true;
-            case 'k':
-                return true;
-            case 'b':
-                return true;
-            case 'd':
-                return true;
-            case 'm':
-                return true;
-            case 'p':
-                return true;
-            default:
-                return false;
-        }
-    }
-    
+        return switch (x) {
+            case 'r' -> true;
+            case 'k' -> true;
+            case 'b' -> true;
+            case 'd' -> true;
+            case 'm' -> true;
+            case 'p' -> true;
+            default -> false;
+        };
+    }    
     public static void Ausgabe(){
         System.out.println("┌────┬────┬────┬────┬────┬────┬────┬────┐");
         for (int i = 0; i<8; i++){
@@ -630,6 +636,4 @@ public static char[][] Spielfeld = {
         }
         System.out.println("└────┴────┴────┴────┴────┴────┴────┴────┘");   
     }
-
-
 }
