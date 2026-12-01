@@ -7,8 +7,8 @@ public class main {
 
     public static void main(String[] args) {
         //Stacktest p =new Stacktest();
-        //tiktaktoe.tiktaktoe(args);
-        //Sortiersystem p = new Sortiersystem();
+        Schach.Schach(args);
+        // tiktaktoe.tiktaktoe(args);
     }
 
     
