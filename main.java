@@ -1,6 +1,5 @@
 
 import muenzen.Sortiersystem;
-
 public class main {
 
 
@@ -9,6 +8,7 @@ public class main {
         //Stacktest p =new Stacktest();
         Schach.Schach(args);
         // tiktaktoe.tiktaktoe(args);
+        //Sortiersystem p =new Sortiersystem();
     }
 
     

@@ -1,4 +1,5 @@
 package muenzen;
+import java.util.Random;
 
 public class Sortiersystem{
     stack<Muenze> s1 = new stack();
@@ -28,7 +29,9 @@ public class Sortiersystem{
     
 
     public void random(){
-        int l = (int) (Math.random() * 500 + 6);
+        int l = (int) (Math.random() * 80 + 6);
+        Random r = new Random(); 
+        r.nextInt(80);
         for(int i = 0; i<l; i++){
             int s = (int) (Math.random() * 6);
             switch (s){
