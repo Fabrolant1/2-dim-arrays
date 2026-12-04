@@ -1,5 +1,5 @@
 public class Pixelpic extends JFrame{
-    private int[][] array = {
+    private final int[][] array = {
         {1,0,1,0,1,0,1,0,},
         {0,1,0,1,0,1,0,1,},
         {1,0,1,0,1,0,1,0,},
@@ -8,16 +8,26 @@ public class Pixelpic extends JFrame{
         {0,1,0,1,0,1,0,1,},
         {1,0,1,0,1,0,1,0,},
         {0,1,0,1,0,1,0,1,},
-    }
-    publicPic(){
+    };
+    public PixelPic(){
         setTitle("BestesPixelbild");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(400, 400);
+        JPanel panel = new JPanel(new GridLayout(8, 8));
         for(int i = 0; i<8; i++){
             for(int j = 0; j < 8; j++){
-                JButton 
+                JButton button = new JButton();
+                if (array[i][j] == 1){
+                    button.setBackground(Color.RED);
+                }
+
+                panel.add(button);
             }
         }
+
+        add(panel);
+        setVisible(true);
     }
+
 
 }
