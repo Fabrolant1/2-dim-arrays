@@ -1,17 +1,17 @@
 public class Queue<ContentType> {
     
-    private class Stacknode{ //innere Klasse
+    private class QueueNode{ //innere Klasse
         private ContentType content;
-        private Stacknode nextNode;
+        private QueueNode nextNode;
 
-        private Stacknode(ContentType pContent){
+        private QueueNode(ContentType pContent){
             content = pContent;
             nextNode = null;
         }
-        public void setNext(Stacknode pNext){
+        public void setNext(QueueNode pNext){
             nextNode=pNext;
         }
-        public Stacknode getNext(){
+        public QueueNode getNext(){
             return nextNode;
         }
         public ContentType getContent(){
@@ -19,7 +19,8 @@ public class Queue<ContentType> {
         }
     }
 
-    private Stacknode head;
+    private QueueNode head;
+    private QueueNode tail;
     private int counter = 0;
     public Queue(){
         head = null;
@@ -27,25 +28,31 @@ public class Queue<ContentType> {
     public boolean isEmpty(){
         return (head==null);
     }
-    public void push(ContentType pContent){
+    public void enqueue(ContentType pContent){
         if (pContent != null){
             counter++;
-            Stacknode node = new Stacknode(pContent);
-            node.setNext(head);
-            head=node;
+            QueueNode node = new QueueNode(pContent);
+            node.setNext(tail);
+            tail=node;
+            if (this.isEmpty()){
+                head=node;   
+            }
         }
     }
-    public ContentType top(){
+    public ContentType front(){
         if (!this.isEmpty()){
             return head.getContent();
         }else{
             return null ;
         }
     }
-    public void pop(){
+    public void dequeue(){
         if (!this.isEmpty()){
             counter--;
             head = head.getNext();
+            if (this.isEmpty()){
+                tail = null;
+            }
         }
     }
     public int length(){

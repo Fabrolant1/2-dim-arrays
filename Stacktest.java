@@ -4,6 +4,14 @@ public class Stacktest {
     //String[] toDO = new String[2];
 
     public Stacktest(){
+
+
+
+
+
+
+
+
         toDo.push("Zimmer aufräumen");
         toDo.push("Müll rausbringen");
         toDo.push("Hausaufgaben machen");
