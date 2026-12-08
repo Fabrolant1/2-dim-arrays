@@ -30,13 +30,15 @@ public class Queue<ContentType> {
     }
     public void enqueue(ContentType pContent){
         if (pContent != null){
-            counter++;
             QueueNode node = new QueueNode(pContent);
-            node.setNext(tail);
-            tail=node;
             if (this.isEmpty()){
-                head=node;   
+                head = node;
+                tail = node;
+            } else {
+                tail.setNext(node);
+                tail = node;
             }
+            counter++;
         }
     }
     public ContentType front(){
