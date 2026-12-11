@@ -1,4 +1,4 @@
-package JazzhuundKinder;
+package Codeforces.JazzhuundKinder;
 
 public final class Kinderandcandies {
     

@@ -1,4 +1,4 @@
-import JazzhuundKinder.Kinderandcandies;
+import Codeforces.JazzhuundKinder.Kinderandcandies;
 
 public class main {
 

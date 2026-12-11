@@ -1,4 +1,4 @@
-package JazzhuundKinder;
+package Codeforces.JazzhuundKinder;
 
 public class Queue<ContentType> {
     
