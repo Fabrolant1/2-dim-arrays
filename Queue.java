@@ -25,6 +25,15 @@ public class Queue<ContentType> {
     public Queue(){
         head = null;
     }
+    public Queue(Queue<ContentType> pQueue){
+        head = null;
+        tail = null;
+        QueueNode node = pQueue.head;
+        while (node != null) {
+            enqueue(node.getContent());
+            node = node.getNext();
+        }
+    }
     public boolean isEmpty(){
         return (head==null);
     }

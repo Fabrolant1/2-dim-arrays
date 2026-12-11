@@ -1,4 +1,4 @@
-public class Supermarkt {
+public final class Supermarkt {
 
     Queue<String> Supermarkt = new Queue<>();
     Queue<String> zweiteKasse = new Queue<>();
@@ -19,7 +19,7 @@ public class Supermarkt {
         if(istInSchlange("Lasse") == true){
             System.out.println("iohfskrjoghbnkuigraliufrghuiwlhgirwlsfiwaghrtfiesdifgigerwigfuiwshfuiorewhouirwehtuiwrethiuwrtgituwggfuihdsfhvkjsygbnhjklshngfjuskibgfkisdbgfsfuiwehzfr wuezvfui3wgizuvfui3fhiuhewuhfriuhgfaiulhf dhfgaigvudjffgsd<gfds bvh sd<bcfieiuf giwfeg");
         }
-        alleAusgeben();
+        
 
 
 
@@ -30,10 +30,10 @@ public class Supermarkt {
     }
 
     public void alleAusgeben(){
-        Queue<String> Supermarktkopie = Supermarkt;
-        while(!Supermarktkopie.isEmpty()){
-            System.out.println(Supermarktkopie.front());
-            Supermarktkopie.dequeue();
+        Queue<String> supermarktkopie = new Queue<>(Supermarkt);
+        while (!supermarktkopie.isEmpty()) {
+            System.out.println(supermarktkopie.front());
+            supermarktkopie.dequeue();
         }
     }
 
@@ -50,12 +50,12 @@ public class Supermarkt {
     }
 
     public boolean istInSchlange(String x){
-        Queue<String> Supermarktkopie = Supermarkt;
-        while(!Supermarktkopie.isEmpty()){
-            if(Supermarktkopie.front().equals(x)){
+        Queue<String> supermarktkopie = new Queue<>(Supermarkt);
+        while (!supermarktkopie.isEmpty()) {
+            if (supermarktkopie.front().equals(x)) {
                 return true;
             }
-            Supermarktkopie.dequeue();
+            supermarktkopie.dequeue();
         }
         return false;
     }

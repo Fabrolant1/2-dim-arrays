@@ -20,7 +20,7 @@ public class Schach {
 //         };
 public static char[][] Spielfeld = {
             {'R','K','B','D','M','B','K','R'},
-            {'q','q','P','q','P','P','P','P'},
+            {'P','P','P','P','P','P','P','P'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},
             {'q','q','q','q','q','q','q','q'},

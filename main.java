@@ -1,3 +1,4 @@
+import JazzhuundKinder.Kinderandcandies;
 
 public class main {
 
@@ -8,7 +9,8 @@ public class main {
         //Schach.Schach(args);
         // tiktaktoe.tiktaktoe(args);
         //Sortiersystem p =new Sortiersystem();
-        Supermarkt p = new Supermarkt();
+        //Supermarkt p = new Supermarkt();
+        Kinderandcandies p = new Kinderandcandies();
     }
 
     
